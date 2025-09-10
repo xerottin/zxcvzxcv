@@ -13,6 +13,18 @@ class Settings(BaseSettings):
     CELERY_BROKER_URL: str = "amqp://xerottin:1111@localhost:5672//"
     CELERY_RESULT_BACKEND: str = "rpc://"
 
+    # MinIO (S3-compatible)
+    MINIO_ENDPOINT: str | None = None
+    MINIO_ACCESS_KEY: str | None = None
+    MINIO_SECRET_KEY: str | None = None
+    MINIO_SECURE: bool = False
+    MINIO_BUCKET: str = "uploads"
+
+    # Meilisearch
+    MEILI_URL: str | None = None
+    MEILI_API_KEY: str | None = None
+    MEILI_INDEX: str = "files"
+
     # Security
     SECRET_KEY: str = Field(..., min_length=1, description="Secret key for JWT")
     ALGORITHM: str = "HS256"

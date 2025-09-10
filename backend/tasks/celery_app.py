@@ -6,7 +6,10 @@ celery_app = Celery(
     "auth_service",
     broker=settings.CELERY_BROKER_URL,
     backend=settings.CELERY_RESULT_BACKEND,
-    include=["tasks.cleanup_tasks"],
+    include=[
+        "tasks.cleanup_tasks",
+        "tasks.file_indexing",
+    ],
 )
 
 celery_app.conf.update(
